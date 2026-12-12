@@ -16,6 +16,28 @@
             <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n</pattern>
         </encoder>
     </appender>
+    <!-- Alertas específicas de conexión y disponibilidad de H2. -->
+    <appender name="ALERTAS_BD" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/alertas-base-datos.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/alertas-base-datos.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>WARN</level>
+        </filter>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="dao.ConexionBD" level="INFO" additivity="true">
+        <appender-ref ref="ALERTAS_BD" />
+    </logger>
+    <logger name="monitoreo.MonitoreoBaseDatos" level="INFO" additivity="true">
+        <appender-ref ref="ALERTAS_BD" />
+    </logger>
+
     <root level="INFO">
         <appender-ref ref="CONSOLA" />
         <appender-ref ref="ARCHIVO" />

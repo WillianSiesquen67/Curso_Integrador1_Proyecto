@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 
 public class RegistroAcceso {
     private int id;
+    private Integer personaId;
+    private String area;
     private String persona;
     private String tipoMovimiento;
     private String resultado;
@@ -15,6 +17,10 @@ public class RegistroAcceso {
         this.persona = persona; this.tipoMovimiento = tipoMovimiento; this.resultado = resultado;
         this.detalle = detalle; this.fechaHora = fechaHora;
     }
+    public Integer getPersonaId() { return personaId; }
+    public void setPersonaId(Integer personaId) { this.personaId = personaId; }
+    public String getArea() { return area; }
+    public void setArea(String area) { this.area = area; }
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public String getPersona() { return persona; }

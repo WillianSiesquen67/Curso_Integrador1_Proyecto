@@ -11,11 +11,12 @@ import java.io.IOException;
 import java.util.List;
 
 /** Genera un reporte .xlsx de la bitácora usando Apache POI. */
+/** Genera el archivo Excel de movimientos mediante Apache POI. */
 public class ReporteExcelServicio {
     public byte[] generarReporteAccesos(List<RegistroAcceso> accesos) throws IOException {
         try (Workbook workbook = new XSSFWorkbook(); ByteArrayOutputStream salida = new ByteArrayOutputStream()) {
             Sheet hoja = workbook.createSheet("Bitacora de accesos");
-            String[] encabezados = {"Fecha y hora", "Persona", "Movimiento", "Resultado", "Detalle"};
+            String[] encabezados = {"Fecha y hora", "Persona", "Movimiento", "Resultado", "Detalle", "Área"};
 
             CellStyle estiloEncabezado = workbook.createCellStyle();
             Font fuente = workbook.createFont();
@@ -37,6 +38,7 @@ public class ReporteExcelServicio {
                 fila.createCell(2).setCellValue(valorSeguro(acceso.getTipoMovimiento()));
                 fila.createCell(3).setCellValue(valorSeguro(acceso.getResultado()));
                 fila.createCell(4).setCellValue(valorSeguro(acceso.getDetalle()));
+                fila.createCell(5).setCellValue(valorSeguro(acceso.getArea()));
             }
             for (int i = 0; i < encabezados.length; i++) hoja.autoSizeColumn(i);
             workbook.write(salida);
